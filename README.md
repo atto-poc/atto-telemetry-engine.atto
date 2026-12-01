@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Ingestion gateway, bounded metric aggregation shards, trace correlator, export adapter. Use explicit owners and bounded typed messages.
+
+### Algorithm and implementation order
+Begin with synthetic counters and histograms; partition by metric and bounded label set, reject cardinality overflow explicitly; preserve trace IDs, export asynchronously.
+
+### Executable acceptance workload
+Replay fixed synthetic workload with overloaded sink; verify totals, histogram buckets, drop policy and recovery.
+
+### Formal obligations
+Conservation of accepted samples, bounded labels and buffers, coherent snapshots. Record model scope, assumptions and counterexamples; model-only evidence is not guest evidence.
+
+### Performance experiment
+Samples/sec, drop rate, aggregation p99 and memory. Pin workload and source/compiler SHAs; record actual runner, allocation and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and independent oracle with negative cases.
+2. Real guest integration, bounded-resource and interruption tests.
+3. Formal checks and applicable backend parity; AOT and zero-guest-GC require measured evidence. Zero-step CI is NOT_EXECUTED.
+<!-- /atto-poc-implementation-v2 -->
